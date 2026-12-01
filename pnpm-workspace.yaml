@@ -3,3 +3,4 @@ allowBuilds:
   unrs-resolver: true
 minimumReleaseAgeExclude:
   - '@tenminuteschool/design-system@0.3.0'
+  - '@tenminuteschool/auth-admin-react@0.9.1'

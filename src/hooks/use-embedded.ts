@@ -21,7 +21,16 @@ const isFramed = () => window.self !== window.top;
  */
 export function useIsEmbedded(): boolean {
   const searchParams = useSearchParams();
-  const framed = useSyncExternalStore(subscribe, isFramed, () => false);
+  const framed = useIsFramed();
 
   return searchParams.get('source') === 'hq' || framed;
+}
+
+/**
+ * True only when actually inside a frame. Narrower than `useIsEmbedded`: a tab
+ * opened with `?source=hq` can still sign in, a frame cannot — the browser
+ * blocks the sign-in popup from talking back to a cross-site frame.
+ */
+export function useIsFramed(): boolean {
+  return useSyncExternalStore(subscribe, isFramed, () => false);
 }

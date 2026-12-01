@@ -15,8 +15,8 @@ importers:
         specifier: ^1.3.3
         version: 1.3.3(@types/react@19.2.17)(react@19.2.5)
       '@tenminuteschool/auth-admin-react':
-        specifier: ^0.4.0
-        version: 0.4.0(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        specifier: ^0.9.1
+        version: 0.9.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@tenminuteschool/design-system':
         specifier: ^0.3.0
         version: 0.3.0(@date-fns/tz@1.5.0)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(debug@4.4.3)(next@16.2.4(@babel/core@7.29.7)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(use-sync-external-store@1.6.0(react@19.2.5))
@@ -1291,8 +1291,8 @@ packages:
   '@tanstack/virtual-core@3.17.11':
     resolution: {integrity: sha512-+ILjvtHup6Y2hzQ6YzwMgX1Q+oQpxEGOXCEsCNaPoIP0VxMbizIBTmYTDtkerkIQS8/CbP1BRuyt8V/8BCsy1g==}
 
-  '@tenminuteschool/auth-admin-react@0.4.0':
-    resolution: {integrity: sha512-uhS+0mneGk49/g9oYZnay6/aRlxo3au7/i7t4oKITtVBBot6Kb3YFPau+Ku+jEONSzO5pbnJdQAdOVuOLmRJiQ==}
+  '@tenminuteschool/auth-admin-react@0.9.1':
+    resolution: {integrity: sha512-mdO2Vl7RspSnRVsrK24eFzUol29eln1dhtOIXSexHYvvW9qOnnjzi+N8Fhf17dZbvxwICRjlRkExxiTK70sP9Q==}
     engines: {node: '>=18'}
     peerDependencies:
       react: '>=16.8.0'
@@ -4405,7 +4405,7 @@ snapshots:
 
   '@tanstack/virtual-core@3.17.11': {}
 
-  '@tenminuteschool/auth-admin-react@0.4.0(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@tenminuteschool/auth-admin-react@0.9.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     optionalDependencies:
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)

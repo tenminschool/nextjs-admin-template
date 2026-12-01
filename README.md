@@ -46,6 +46,10 @@ Inside 10MS HQ — an iframe, or `?source=hq` on the URL — the app drops the c
 
 Standalone, everything renders as normal — it is the same build either way, with no flag to set. See `CLAUDE.md` → "Embedded in 10MS HQ".
 
+**Sign-in inside HQ.** HQ signs the app in by adding `?tenms_token=…` to the iframe URL. That token lasts about an hour and cannot be refreshed by the app, and the sign-in popup does not work inside a frame. The auth SDK (0.9.1+) handles it: when the token expires, `auth.getAccessToken()` asks HQ for a fresh one, so the app stays signed in for as long as HQ does — nothing to wire up. If HQ cannot give one (signed out of HQ), the sign-in page asks the user to reload instead of showing a button that cannot work.
+
+**Who may embed the app.** `next.config.ts` sends `Content-Security-Policy: frame-ancestors` allowing only HQ (`hq` and `local-hq.10minuteschool.net`, plus `localhost` in development). Add an origin there if another page legitimately embeds the app.
+
 ## Adding features
 
 See `CLAUDE.md` for the full architecture guide and step-by-step instructions.

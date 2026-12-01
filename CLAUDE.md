@@ -228,6 +228,17 @@ The iframe check has no server-side equivalent, so `useIsEmbedded()` reads
 `false` through hydration and syncs after mount — via `useSyncExternalStore`, not
 a bare `window` read during render, which would mismatch.
 
+Sign-in inside HQ:
+
+- HQ hands the app a session via `?tenms_token=…` on the iframe URL. It has no
+  refresh token; when it expires, the SDK's `auth.getAccessToken()` asks HQ for
+  a current one over `postMessage` (SDK 0.9.1+). Always get tokens through
+  `auth.getAccessToken()` — never read storage directly, or this is bypassed.
+- `useIsFramed()` (not `useIsEmbedded()`) decides the sign-in page: a frame
+  cannot complete the popup sign-in, so it shows "reload" instead. A tab with
+  `?source=hq` is embedded but can still sign in normally.
+- `next.config.ts` limits who may frame the app (`frame-ancestors`) to HQ.
+
 ## Adding a new feature
 
 1. Create `src/features/<name>/` with:
